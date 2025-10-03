@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>File Metadata Microservice</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 2rem; background:#f6f7fb; color:#111; }
+    .card { background:white; max-width:720px; margin:0 auto; padding:1.6rem; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    h1 { margin:0 0 0.6rem 0; font-size:20px; }
+    label { display:block; margin:0.8rem 0 0.4rem; }
+    input[type="file"] { display:block; }
+    button { margin-top:0.8rem; padding:0.6rem 1rem; border:none; border-radius:6px; cursor:pointer; }
+    pre { background:#f3f4f6; padding:0.8rem; border-radius:6px; white-space:pre-wrap; word-break:break-word; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>File Metadata Microservice</h1>
+    <form id="uploadForm" action="/api/fileanalyse" method="post" enctype="multipart/form-data">
+      <label for="upfile">Choose a file to upload</label>
+      <input id="upfile" name="upfile" type="file" required />
+      <button type="submit">Upload</button>
+    </form>
+
+    <h2>Response</h2>
+    <pre id="output">No response yet.</pre>
+  </main>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      output.textContent = 'Uploading...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: fd });
+        const json = await res.json();
+        output.textContent = JSON.stringify(json, null, 2);
+      } catch (err) {
+        output.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
